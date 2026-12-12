@@ -1,0 +1,22 @@
+TOM AUTHENTIQUE 074 — fichiers de base
+
+CONTENU
+- index.html : page de la boutique et panneau admin
+- style.css : mise en page responsive
+- config.js : URL Supabase, clé publiable, WhatsApp
+- common.js : connexion Supabase et fonctions communes
+- app.js : boutique, connexion Google et gestion simple des produits/catégories
+
+INSTALLATION
+1. Décompressez le ZIP.
+2. Importez le contenu du dossier dans le dépôt GitHub relié à Vercel (à la racine du projet).
+3. Vérifiez que config.js contient votre clé sb_publishable_... et votre numéro WhatsApp.
+4. Sur Vercel, lancez un nouveau déploiement.
+
+IMPORTANT
+- Ces fichiers constituent une nouvelle base de site, pas une restauration du code original absent.
+- Ils utilisent les tables existantes categories, products et user_roles.
+- Le compte tomauthentique@gmail.com doit déjà avoir le rôle admin dans user_roles.
+- La connexion Google doit être activée dans Supabase Auth et l'URL Vercel doit être autorisée dans les URL de redirection.
+- Les paiements Money Fusion ne sont pas intégrés dans ces fichiers. Le fournisseur reste désactivé tant que l'API et le webhook ne sont pas vérifiés.
+- Ne jamais ajouter une clé sb_secret_... ou service_role dans le navigateur.

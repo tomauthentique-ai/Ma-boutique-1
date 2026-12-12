@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>TOM AUTHENTIQUE 074</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="common.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">TOM AUTHENTIQUE <span>074</span></a>
+    <nav id="navigation" aria-label="Navigation">
+      <a href="#boutique">Boutique</a>
+      <a href="#admin" id="adminNav" hidden>Administration</a>
+    </nav>
+    <div class="account">
+      <span id="userLabel" class="muted">Visiteur</span>
+      <button id="loginButton" class="button">Connexion Google</button>
+      <button id="logoutButton" class="button secondary" hidden>Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">BIENVENUE CHEZ</p>
+      <h1>TOM AUTHENTIQUE 074</h1>
+      <p>Découvrez nos produits et services.</p>
+      <a class="button" href="#boutique">Voir la boutique</a>
+    </section>
+
+    <section id="status" class="notice" role="status">Chargement de la boutique…</section>
+
+    <section id="boutique" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">NOTRE SÉLECTION</p><h2>La boutique</h2></div>
+        <select id="categoryFilter" aria-label="Filtrer par catégorie">
+          <option value="">Toutes les catégories</option>
+        </select>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section id="admin" class="section admin-section" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">ESPACE PRIVÉ</p><h2>Panneau d’administration</h2></div>
+        <span class="admin-pill">Administrateur</span>
+      </div>
+      <div class="admin-tabs">
+        <button class="tab active" data-tab="products">Produits</button>
+        <button class="tab" data-tab="categories">Catégories</button>
+      </div>
+
+      <div id="productsPanel" class="admin-panel">
+        <h3>Ajouter / modifier un produit</h3>
+        <form id="productForm" class="form-grid">
+          <input type="hidden" id="productId">
+          <label>Nom du produit<input id="productName" required maxlength="150"></label>
+          <label>Prix (FCFA)<input id="productPrice" type="number" min="0" step="1" required></label>
+          <label>Catégorie<select id="productCategory"><option value="">Sans catégorie</option></select></label>
+          <label>Type
+            <select id="productType">
+              <option value="digital">Numérique</option>
+              <option value="service">Service</option>
+              <option value="formation">Formation</option>
+            </select>
+          </label>
+          <label class="full">URL de l’image<input id="productImage" type="url" placeholder="https://…"></label>
+          <label class="full">Description<textarea id="productDescription" rows="3"></textarea></label>
+          <label>Stock (facultatif)<input id="productStock" type="number" min="0" step="1"></label>
+          <label class="check-label"><input id="productActive" type="checkbox" checked> Produit visible dans la boutique</label>
+          <div class="form-actions full">
+            <button class="button" type="submit">Enregistrer le produit</button>
+            <button class="button secondary" type="button" id="cancelProductEdit">Annuler</button>
+          </div>
+        </form>
+        <h3>Produits enregistrés</h3>
+        <div id="adminProducts" class="table-wrap"></div>
+      </div>
+
+      <div id="categoriesPanel" class="admin-panel" hidden>
+        <h3>Ajouter une catégorie</h3>
+        <form id="categoryForm" class="inline-form">
+          <input id="categoryName" placeholder="Nom de la catégorie" required maxlength="100">
+          <button class="button" type="submit">Ajouter</button>
+        </form>
+        <div id="adminCategories" class="table-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><strong>TOM AUTHENTIQUE 074</strong><p>Une boutique simple, proche de vous.</p>
+    <a id="whatsappLink" href="#" target="_blank" rel="noopener">Nous contacter sur WhatsApp</a>
+  </footer>
+</body>
+</html>
